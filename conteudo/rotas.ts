@@ -56,3 +56,19 @@ export function alternatesDe(pagina: PaginaId, idioma: Idioma, sufixo = ""): Met
     },
   };
 }
+
+const LOCALE_OG: Record<Idioma, string> = { "pt-BR": "pt_BR", en: "en_US", es: "es_419" };
+
+/**
+ * Open Graph de UMA página, com `og:url` igual ao canonical.
+ * O Next troca o objeto `openGraph` inteiro (não funde campo a campo): a página que
+ * declara o seu perde `siteName` e `locale` do layout. Por isso o objeto sai completo daqui.
+ */
+export function openGraphDe(
+  pagina: PaginaId,
+  idioma: Idioma,
+  sufixo = "",
+  tipo: "website" | "article" = "website",
+): NonNullable<Metadata["openGraph"]> {
+  return { type: tipo, siteName: "DeskcommCRM", locale: LOCALE_OG[idioma], url: `${ROTAS[pagina][idioma]}${sufixo}` };
+}

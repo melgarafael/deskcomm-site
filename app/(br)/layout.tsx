@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { Documento } from "@/components/Documento";
 import { CONTEUDO } from "@/conteudo";
+import { openGraphDe } from "@/conteudo/rotas";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: CONTEUDO["pt-BR"].meta.titulo,
   description: CONTEUDO["pt-BR"].meta.descricao,
   robots: { index: false, follow: false },
-  openGraph: { type: "website", locale: "pt_BR", siteName: "DeskcommCRM" },
+  openGraph: openGraphDe("home", "pt-BR"),
   alternates: {
     canonical: "/",
     languages: {

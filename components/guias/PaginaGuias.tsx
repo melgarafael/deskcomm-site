@@ -4,13 +4,18 @@ import { Cabecalho, GITHUB } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
 import { CONTEUDO, type Idioma } from "@/conteudo";
 import { COMANDOS, GUIAS_ATUALIZADO_EM, TEXTOS_GUIAS, type Assistente, type Guia, type TextosGuias } from "@/conteudo/guias";
-import { alternatesDe } from "@/conteudo/rotas";
+import { alternatesDe, openGraphDe } from "@/conteudo/rotas";
 
 import { AbasDosAssistentes, Comando, FiltroDePublico } from "./Interativos";
 
 export function metadataDosGuias(idioma: Idioma): Metadata {
   const t = TEXTOS_GUIAS[idioma];
-  return { title: t.meta.titulo, description: t.meta.descricao, alternates: alternatesDe("guias", idioma) };
+  return {
+    title: t.meta.titulo,
+    description: t.meta.descricao,
+    alternates: alternatesDe("guias", idioma),
+    openGraph: openGraphDe("guias", idioma),
+  };
 }
 
 /** Rótulo pequeno em caixa-alta que abre cada seção — o mesmo ritmo da home. */
