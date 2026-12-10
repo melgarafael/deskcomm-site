@@ -5,7 +5,7 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
 import { CONTEUDO, type Idioma } from "@/conteudo";
 import { TEXTOS_CHANGELOG, formatarData } from "@/conteudo/changelog";
-import { ROTAS, alternatesDe, rotaDaVersao } from "@/conteudo/rotas";
+import { ROTAS, alternatesDe, openGraphDe, rotaDaVersao } from "@/conteudo/rotas";
 import { CHANGELOG_NO_GITHUB, contarItens, lerChangelog, lerVersao, type Secao } from "@/lib/changelog";
 
 import { ChipSalto, ESTILO_SECAO, IconeSecao } from "./Marcadores";
@@ -25,6 +25,7 @@ export async function metadataDaVersao(idioma: Idioma, versao: string): Promise<
     title: t.meta.tituloVersao.replace("{v}", versao),
     description: t.meta.descricaoVersao.replace("{v}", versao).replace("{d}", formatarData(achada.atual.data, t.locale)),
     alternates: alternatesDe("changelog", idioma, `/${versao}`),
+    openGraph: openGraphDe("changelog", idioma, `/${versao}`, "article"),
   };
 }
 
