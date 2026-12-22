@@ -394,3 +394,60 @@ export function textoSimples(md: string, limite = 140): string {
     .trim();
   return texto.length > limite ? `${texto.slice(0, limite - 1).trimEnd()}…` : texto;
 }
+
+// ── Descrição da página de versão ────────────────────────────────────────────
+
+/** O que o Google mostra sem cortar no resultado de busca (medido em caracteres, não em pixels). */
+export const LIMITE_DESCRICAO = 160;
+
+const ORDEM_DAS_SECOES: TipoSecao[] = ["atencao", "adicionado", "alterado", "corrigido", "seguranca", "outro"];
+
+/**
+ * A meta description de uma versão. Antes, as ~130 páginas de versão de cada idioma tinham a
+ * mesma frase com só o número e a data trocados — nada que diga ao buscador (ou à IA que resume a
+ * página) o que aquela versão trouxe.
+ *
+ * - `comTitulos` (pt-BR): «DeskcommCRM X.Y.Z:» seguido dos títulos das entradas, na ordem da página
+ *   («Requer atenção» primeiro), até `LIMITE_DESCRICAO`. O primeiro título entra cortado com «…»
+ *   se não couber inteiro; os seguintes só entram inteiros.
+ * - sem títulos (en/es): o conteúdo é escrito só em português, então a descrição não o cita —
+ *   soma as entradas por tipo, com os rótulos traduzidos. Seção «outro» (título livre, em
+ *   português) fica fora da soma.
+ *
+ * Sem nada a acrescentar, devolve a frase-base como era.
+ */
+export function descricaoDaVersao(
+  v: Versao,
+  base: string,
+  opcoes: { comTitulos: boolean; rotulos: Record<Exclude<TipoSecao, "outro">, string> },
+): string {
+  const secoes = [...v.secoes].sort((a, b) => ORDEM_DAS_SECOES.indexOf(a.tipo) - ORDEM_DAS_SECOES.indexOf(b.tipo));
+  const semPonto = base.replace(/\.\s*$/, "");
+
+  if (opcoes.comTitulos) {
+    const titulos = secoes.flatMap((s) => titulosDaSecao(s));
+    if (titulos.length === 0) return base;
+    // Prefixo curto: a frase-base (com a data por extenso) gastava ~86 dos 160 caracteres e
+    // cortava o primeiro título no meio. O número já está no <title>; a data, na página.
+    let texto = `DeskcommCRM ${v.versao}: `;
+    const folga = LIMITE_DESCRICAO - texto.length - 1; // 1 = o ponto final
+    if (folga < 20) return base;
+    texto += textoSimples(titulos[0], folga);
+    for (const t of titulos.slice(1)) {
+      if (texto.length + 2 + t.length + 1 > LIMITE_DESCRICAO) break;
+      texto += `; ${t}`;
+    }
+    return /[.!?…]$/.test(texto) ? texto : `${texto}.`;
+  }
+
+  const contagem = new Map<string, number>();
+  for (const s of secoes) {
+    if (s.tipo === "outro") continue;
+    const n = contarItens(s);
+    if (n > 0) contagem.set(opcoes.rotulos[s.tipo], (contagem.get(opcoes.rotulos[s.tipo]) ?? 0) + n);
+  }
+  if (contagem.size === 0) return base;
+  const resumo = [...contagem].map(([rotulo, n]) => `${rotulo}: ${n}`).join(" · ");
+  const texto = `${semPonto} — ${resumo}.`;
+  return texto.length <= LIMITE_DESCRICAO ? texto : base;
+}
