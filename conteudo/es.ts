@@ -153,8 +153,8 @@ export const es: Conteudo = {
   revendedor: {
     sobretitulo: "Para agencias",
     titulo: "Instálalo para tus clientes.",
-    texto: "Dos variables en el .env cambian el nombre y el logo en toda la interfaz — sin tocar código, porque el código editado se pierde en la próxima actualización. Licencia MIT: puedes modificar, hospedar para terceros y cobrar.",
-    honestidade: "Lo que todavía NO se puede: colores y tipografías exigen cambiar el design system, y la marca es por instalación, no por organización. Está escrito en la guía — mejor que lo sepas ahora y no frente a tu cliente.",
+    texto: "El nombre, el color y el logo se cambian desde la pantalla, sin reiniciar nada y sin tocar código — porque el código editado se pierde en la próxima actualización. Cada organización puede tener su propia marca dentro del sistema. Licencia MIT: puedes modificar, hospedar para terceros y cobrar.",
+    honestidade: "Lo que todavía NO se puede: la tipografía es la misma en toda instalación, un dominio propio por organización exige una instalación dedicada, y la pantalla de acceso siempre muestra la marca de la instalación. Está escrito en la guía — mejor que lo sepas ahora y no frente a tu cliente.",
     cta: "Leer la guía para agencias",
   },
   faq: {

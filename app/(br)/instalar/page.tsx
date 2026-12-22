@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     title: "Seu CRM no ar. Um passo de cada vez.",
     description: "Guia de instalação do DeskcommCRM: VPS, token do Supabase, domínio, WhatsApp e IA.",
     url: INSTALACAO,
+    siteName: "DeskcommCRM",
     locale: "pt_BR",
     type: "article",
   },

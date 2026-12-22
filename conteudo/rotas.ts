@@ -14,6 +14,14 @@ import type { Idioma } from "./tipos";
  *   - o layout de cada idioma declara canonical e hreflang da home, e toda
  *     página-filha herdava — dizendo ao buscador que `/guias` É a home.
  */
+/**
+ * O endereço que responde 200. `deskcomm.com.br` redireciona (308) para o `www`
+ * na Vercel; canonical, hreflang, robots e sitemap apontando para o domínio sem
+ * `www` mandavam o buscador a uma URL que não é a final. O curso estático
+ * (`lib/curso-localizacao.mjs`) já usava o `www`.
+ */
+export const ORIGEM = "https://www.deskcomm.com.br";
+
 export type PaginaId = "home" | "guias" | "changelog";
 
 export const ROTAS: Record<PaginaId, Record<Idioma, string>> = {
@@ -55,4 +63,20 @@ export function alternatesDe(pagina: PaginaId, idioma: Idioma, sufixo = ""): Met
       "x-default": `${ROTAS[pagina].en}${sufixo}`,
     },
   };
+}
+
+const LOCALE_OG: Record<Idioma, string> = { "pt-BR": "pt_BR", en: "en_US", es: "es_419" };
+
+/**
+ * Open Graph de UMA página, com `og:url` igual ao canonical.
+ * O Next troca o objeto `openGraph` inteiro (não funde campo a campo): a página que
+ * declara o seu perde `siteName` e `locale` do layout. Por isso o objeto sai completo daqui.
+ */
+export function openGraphDe(
+  pagina: PaginaId,
+  idioma: Idioma,
+  sufixo = "",
+  tipo: "website" | "article" = "website",
+): NonNullable<Metadata["openGraph"]> {
+  return { type: tipo, siteName: "DeskcommCRM", locale: LOCALE_OG[idioma], url: `${ROTAS[pagina][idioma]}${sufixo}` };
 }

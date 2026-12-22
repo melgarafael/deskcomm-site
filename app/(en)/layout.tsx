@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 
 import { Documento } from "@/components/Documento";
 import { CONTEUDO } from "@/conteudo";
+import { ORIGEM, openGraphDe } from "@/conteudo/rotas";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://deskcomm.com.br"),
+  metadataBase: new URL(ORIGEM),
   title: CONTEUDO.en.meta.titulo,
   description: CONTEUDO.en.meta.descricao,
-  openGraph: { type: "website", locale: "en_US", siteName: "DeskcommCRM" },
+  openGraph: openGraphDe("home", "en"),
   alternates: {
     canonical: "/en",
     languages: {

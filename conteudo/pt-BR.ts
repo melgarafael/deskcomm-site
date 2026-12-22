@@ -141,8 +141,8 @@ export const ptBR: Conteudo = {
   revendedor: {
     sobretitulo: "Para agências",
     titulo: "Instale para os seus clientes.",
-    texto: "Duas variáveis no .env trocam nome e logo em toda a interface — sem tocar em código, porque código editado se perde na próxima atualização. Licença MIT: pode modificar, hospedar para terceiros e cobrar.",
-    honestidade: "O que ainda NÃO dá: cores e fontes exigem alterar o design system, e a marca é por instalação, não por organização. Está escrito no guia — melhor você saber agora do que descobrir na frente do seu cliente.",
+    texto: "Nome, cor e logo mudam pela tela, sem reiniciar nada e sem tocar em código — porque código editado se perde na próxima atualização. Cada organização pode ter a própria marca dentro do sistema. Licença MIT: pode modificar, hospedar para terceiros e cobrar.",
+    honestidade: "O que ainda NÃO dá: a fonte é a mesma em toda instalação, domínio próprio por organização exige uma instalação dedicada, e a tela de entrada mostra sempre a marca da instalação. Está escrito no guia — melhor você saber agora do que descobrir na frente do seu cliente.",
     cta: "Ler o guia para agências",
   },
   faq: {
