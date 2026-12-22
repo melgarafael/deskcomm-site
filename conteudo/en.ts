@@ -146,8 +146,8 @@ export const en: Conteudo = {
   revendedor: {
     sobretitulo: "For agencies",
     titulo: "Install it for your clients.",
-    texto: "Two variables in .env change the name and logo across the whole interface — without touching code, because edited code is lost on the next update. MIT licence: modify it, host it for third parties, charge for it.",
-    honestidade: "What it still does NOT do: colours and fonts require changing the design system, and branding is per installation, not per organization. It's written in the guide — better you know now than find out in front of your client.",
+    texto: "Name, colour and logo change from the screen, with no restart and without touching code — because edited code is lost on the next update. Each organization can have its own brand inside the system. MIT licence: modify it, host it for third parties, charge for it.",
+    honestidade: "What it still does NOT do: the font is the same in every installation, a custom domain per organization requires a dedicated installation, and the sign-in screen always shows the installation's brand. It's written in the guide — better you know now than find out in front of your client.",
     cta: "Read the agency guide",
   },
   faq: {
