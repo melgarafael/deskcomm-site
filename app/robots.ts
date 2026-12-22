@@ -5,9 +5,10 @@ import { ORIGEM } from "@/conteudo/rotas";
 /**
  * Permitimos explicitamente os bots de BUSCA das IAs (distintos dos de treino).
  * A doc da OpenAI é clara: site que sai do OAI-SearchBot não aparece nas
- * respostas do ChatGPT Search. O `noindex` do layout é que segura a indexação
- * enquanto a página é provisória — bloquear no robots.txt ensinaria os
- * rastreadores a pular o host, e isso não se desfaz rápido.
+ * respostas do ChatGPT Search. O site é indexável: os layouts não declaram
+ * `noindex`. Para segurar a indexação de novo, faça-o no `metadata` dos layouts
+ * — bloquear no robots.txt ensinaria os rastreadores a pular o host, e isso não
+ * se desfaz rápido.
  */
 export default function robots(): MetadataRoute.Robots {
   return {

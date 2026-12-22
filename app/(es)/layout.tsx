@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(ORIGEM),
   title: CONTEUDO.es.meta.titulo,
   description: CONTEUDO.es.meta.descricao,
-  robots: { index: false, follow: false },
   openGraph: openGraphDe("home", "es"),
   alternates: {
     canonical: "/es",
