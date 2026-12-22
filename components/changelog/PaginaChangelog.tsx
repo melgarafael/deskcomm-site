@@ -4,7 +4,7 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
 import { CONTEUDO, type Idioma } from "@/conteudo";
 import { TEXTOS_CHANGELOG, formatarData } from "@/conteudo/changelog";
-import { ROTAS, alternatesDe, rotaDaVersao } from "@/conteudo/rotas";
+import { ROTAS, alternatesDe, openGraphDe, rotaDaVersao } from "@/conteudo/rotas";
 import { contarItens, entradasDaSecao, lerChangelog, textoSimples, titulosDaSecao, type Versao } from "@/lib/changelog";
 
 import { ChipSalto, ChipSecao } from "./Marcadores";
@@ -12,7 +12,12 @@ import { ListaDeVersoes, type ResumoVersao } from "./ListaDeVersoes";
 
 export function metadataDoChangelog(idioma: Idioma): Metadata {
   const t = TEXTOS_CHANGELOG[idioma];
-  return { title: t.meta.titulo, description: t.meta.descricao, alternates: alternatesDe("changelog", idioma) };
+  return {
+    title: t.meta.titulo,
+    description: t.meta.descricao,
+    alternates: alternatesDe("changelog", idioma),
+    openGraph: openGraphDe("changelog", idioma),
+  };
 }
 
 function resumir(v: Versao): ResumoVersao {
