@@ -118,4 +118,4 @@ do curso em `/es`: só o conjunto completo muda o aviso e a foto da home para
 espanhol. A captura e a revisão visual acontecem no repositório do produto;
 o localizador não traduz pixels nem reaproveita as coordenadas em português.
 
-Esqueleto com `noindex`. Sai quando a LP estiver pronta.
+Indexável: os layouts (`app/(br|en|es)/layout.tsx`) não declaram `noindex`. Para segurar a indexação de novo, ponha `robots: { index: false, follow: false }` no `metadata` dos três.

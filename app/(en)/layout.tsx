@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://deskcomm.com.br"),
   title: CONTEUDO.en.meta.titulo,
   description: CONTEUDO.en.meta.descricao,
-  robots: { index: false, follow: false },
   openGraph: { type: "website", locale: "en_US", siteName: "DeskcommCRM" },
   alternates: {
     canonical: "/en",
