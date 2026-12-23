@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { parse } from "acorn";
 import { ROTAS_CURSO } from "../conteudo/rotas.ts";
 import config from "../next.config.ts";
-import { CAMINHOS_CURSO, IDIOMAS_CURSO, aplicarManifestoCapturas, inventarioDoCurso, lerCurso, literaisDoPrograma, montarCursoLocalizado, traduzirDados, traduzirPrograma, visitarTextos } from "../lib/curso-localizacao.mjs";
+import { BUSCA_CURSO, CAMINHOS_CURSO, IDIOMAS_CURSO, aplicarManifestoCapturas, inventarioDoCurso, lerCurso, literaisDoPrograma, montarCursoLocalizado, traduzirDados, traduzirPrograma, visitarTextos } from "../lib/curso-localizacao.mjs";
 import { lerCapturasEspanhol } from "../lib/curso-capturas.mjs";
 
 const ler = (caminho) => readFileSync(new URL(`../${caminho}`, import.meta.url), "utf8");
@@ -133,4 +133,28 @@ test("curso: HTML anuncia seu idioma, canonical, alternates e oferece troca de i
     assert.equal(gerado.dados.modulos.length, curso.dados.modulos.length);
     assert.doesNotThrow(() => parse(gerado.programa, { ecmaVersion: "latest" }));
   }
+});
+
+test("curso: título, descrição e cartão identificam o DeskcommCRM em cada idioma", () => {
+  const titulos = new Set();
+  for (const idioma of IDIOMAS_CURSO) {
+    const manifestoCapturas = idioma === "es" ? lerCapturasEspanhol(new URL("../", import.meta.url), curso.dados) : null;
+    const html = montarCursoLocalizado(fonte, idioma, { ...catalogos[idioma], manifestoCapturas });
+    const { titulo, descricao } = BUSCA_CURSO[idioma];
+    titulos.add(titulo);
+    assert.ok(titulo.length <= 60, `${idioma}: título com ${titulo.length} caracteres`);
+    assert.ok(descricao.length <= 160, `${idioma}: descrição com ${descricao.length} caracteres`);
+    // O cartão parte o título em "marca — chamada".
+    assert.match(titulo, /DeskcommCRM.* — .{10,}/);
+    assert.deepEqual(html.match(/<title>[^<]*<\/title>/g), [`<title>${titulo}</title>`]);
+    assert.deepEqual(html.match(/<meta name="description"[^>]*>/g), [`<meta name="description" content="${descricao}">`]);
+    for (const [nome, valor] of Object.entries({
+      "og:title": titulo, "og:description": descricao,
+      "og:url": `https://www.deskcomm.com.br${CAMINHOS_CURSO[idioma]}`,
+      "og:image": `https://www.deskcomm.com.br/cartao-curso/${idioma}`,
+    })) assert.ok(html.includes(`<meta property="${nome}" content="${valor}">`), `${idioma}: ${nome}`);
+    // O programa troca o título ao abrir: sem lição aberta, tem de ser o mesmo do <title>.
+    assert.ok(lerCurso(html).programa.includes(`: ${JSON.stringify(titulo)};`), `${idioma}: título em execução`);
+  }
+  assert.equal(titulos.size, IDIOMAS_CURSO.length, "títulos repetidos entre idiomas");
 });

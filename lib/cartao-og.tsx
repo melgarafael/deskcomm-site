@@ -17,8 +17,8 @@ export function textoAlternativoDoCartao(idioma: Idioma): string {
   return CONTEUDO[idioma].meta.titulo;
 }
 
-export function cartaoOg(idioma: Idioma): ImageResponse {
-  const [marca, ...resto] = CONTEUDO[idioma].meta.titulo.split(" — ");
+export function cartaoOg(idioma: Idioma, titulo = CONTEUDO[idioma].meta.titulo): ImageResponse {
+  const [marca, ...resto] = titulo.split(" — ");
   const chamada = resto.join(" — ");
   return new ImageResponse(
     (
