@@ -40,7 +40,7 @@ export type TextosChangelog = {
 const pt: TextosChangelog = {
   locale: "pt-BR",
   meta: {
-    titulo: "Changelog — DeskcommCRM",
+    titulo: "Novidades e versões do DeskcommCRM — changelog",
     descricao: "Todas as versões do DeskcommCRM: o que ganhou, o que mudou, o que foi corrigido e o que pede atenção antes de atualizar.",
     tituloVersao: "Versão {v} — Changelog do DeskcommCRM",
     descricaoVersao: "O que mudou na versão {v} do DeskcommCRM, publicada em {d}.",
@@ -81,7 +81,7 @@ const pt: TextosChangelog = {
 const en: TextosChangelog = {
   locale: "en-US",
   meta: {
-    titulo: "Changelog — DeskcommCRM",
+    titulo: "DeskcommCRM changelog — every release",
     descricao: "Every DeskcommCRM release: what was added, what changed, what was fixed and what needs your attention before updating.",
     tituloVersao: "Version {v} — DeskcommCRM changelog",
     descricaoVersao: "What changed in DeskcommCRM version {v}, released on {d}.",
@@ -126,7 +126,7 @@ const en: TextosChangelog = {
 const es: TextosChangelog = {
   locale: "es-419",
   meta: {
-    titulo: "Changelog — DeskcommCRM",
+    titulo: "Novedades y versiones de DeskcommCRM — changelog",
     descricao: "Todas las versiones de DeskcommCRM: qué se agregó, qué cambió, qué se corrigió y qué requiere atención antes de actualizar.",
     tituloVersao: "Versión {v} — Changelog de DeskcommCRM",
     descricaoVersao: "Qué cambió en la versión {v} de DeskcommCRM, publicada el {d}.",

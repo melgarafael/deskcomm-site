@@ -4,7 +4,7 @@ export const ptBR: Conteudo = {
   meta: {
     titulo: "DeskcommCRM — sua operação comercial numa mesa só",
     descricao:
-      "Agentes de IA atendem no WhatsApp, qualificam o lead e movem o funil — com tudo registrado e auditável. No seu servidor, sem mensalidade por usuário. Open source, licença MIT.",
+      "CRM open source para WhatsApp, no seu servidor: agentes de IA atendem, qualificam o lead e movem o funil, tudo auditável. Licença MIT, sem cobrar por usuário.",
   },
   nav: { comoFunciona: "Como funciona", prova: "Prova", instalar: "Instalar", preco: "Preço", ctaInstalar: "Instalar na VPS", curso: "Curso", guias: "Guias para devs", guiasCurto: "Guias", changelog: "Changelog", idioma: "Idioma" },
   hero: {

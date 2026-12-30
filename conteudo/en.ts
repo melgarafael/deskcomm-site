@@ -9,7 +9,7 @@ export const en: Conteudo = {
   meta: {
     titulo: "DeskcommCRM — the open-source AI sales OS for WhatsApp",
     descricao:
-      "AI agents that answer, qualify and move deals over WhatsApp, inside a CRM you host yourself. Every agent action is auditable. MIT-licensed, no paid tier, no per-seat pricing.",
+      "Open-source CRM for WhatsApp you host yourself: AI agents answer, qualify leads and move deals; every action is auditable. MIT-licensed, no per-seat pricing.",
   },
   nav: { comoFunciona: "How it works", prova: "Proof", instalar: "Install", preco: "Pricing", ctaInstalar: "Install on a VPS", curso: "Course", guias: "Dev guides", guiasCurto: "Guides", changelog: "Changelog", idioma: "Language" },
   hero: {
