@@ -117,7 +117,7 @@ const pt: TextosGuias = {
   meta: {
     titulo: "Guias do assistente — DeskcommCRM",
     descricao:
-      "Guias para instalar, configurar, analisar e melhorar o DeskcommCRM com seu assistente de código, contribuir com o projeto e manter o curso atualizado. O que cada guia faz e como usar.",
+      "Guias para instalar, configurar, analisar e melhorar o DeskcommCRM com seu assistente de código, e para contribuir com o projeto.",
   },
   sobretitulo: "Guias do assistente",
   titulo: "O seu assistente de código já sabe trabalhar no DeskcommCRM.",
@@ -371,7 +371,7 @@ const en: TextosGuias = {
   meta: {
     titulo: "Assistant guides — DeskcommCRM",
     descricao:
-      "Guides for installing, configuring, analyzing and improving DeskcommCRM with your coding assistant, contributing to the project and keeping the course current. What each guide does and how to use it.",
+      "Guides for installing, configuring, analyzing and improving DeskcommCRM with your coding assistant, and for contributing to the project.",
   },
   sobretitulo: "Assistant guides",
   titulo: "Your coding assistant already knows how to work on DeskcommCRM.",
@@ -622,7 +622,7 @@ const es: TextosGuias = {
   meta: {
     titulo: "Guías del asistente — DeskcommCRM",
     descricao:
-      "Guías para instalar, configurar, analizar y mejorar DeskcommCRM con tu asistente de código, contribuir al proyecto y mantener el curso actualizado. Qué hace cada guía y cómo usarla.",
+      "Guías para instalar, configurar, analizar y mejorar DeskcommCRM con tu asistente de código, y para contribuir al proyecto.",
   },
   sobretitulo: "Guías del asistente",
   titulo: "Tu asistente de código ya sabe trabajar en DeskcommCRM.",
